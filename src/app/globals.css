@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Paytone+One&family=Righteous&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource/inter/300.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+@import "@fontsource/inter/900.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@source "../";
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --breakpoint-nav-desktop: 1080px;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-cta: var(--brand-cta);
+  --color-brand-water: var(--brand-water);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-bauhaus: 'Bauhaus 93', 'Paytone One', 'Righteous', sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Vivid Trivo-style blues */
+  --brand-navy: oklch(0.2 0.07 265);
+  --brand-blue: oklch(0.48 0.27 255);
+  --brand-sky: oklch(0.75 0.13 240);
+  --brand-water: oklch(0.65 0.18 225);
+  --brand-accent: oklch(0.8 0.12 230);
+  --brand-cta: oklch(0.62 0.17 150);
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.06 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.06 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.06 265);
+  --primary: oklch(0.48 0.27 255);
+  --primary-foreground: oklch(0.99 0.003 248);
+  --secondary: oklch(0.97 0.007 248);
+  --secondary-foreground: oklch(0.18 0.06 265);
+  --muted: oklch(0.97 0.007 248);
+  --muted-foreground: oklch(0.55 0.046 257);
+  --accent: oklch(0.96 0.012 250);
+  --accent-foreground: oklch(0.18 0.06 265);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0.003 248);
+  --border: oklch(0.92 0.015 256);
+  --input: oklch(0.92 0.015 256);
+  --ring: oklch(0.48 0.27 255);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ─── Marquee ─────────────────────────────────────────────── */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* ─── Slide-fade (hero content swap) ─────────────────────── */
+@keyframes slide-fade {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.animate-slide-fade {
+  animation: slide-fade 0.65s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+/* ─── Float up (trust bar icons) ─────────────────────────── */
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-float-up {
+  animation: float-up 0.6s ease-out both;
+}
+
+/* ─── Water shimmer (hero bg orbs) ───────────────────────── */
+@keyframes water-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(20px, -15px) scale(1.04);
+  }
+  66% {
+    transform: translate(-10px, 10px) scale(0.97);
+  }
+}
+.animate-water-drift {
+  animation: water-drift 12s ease-in-out infinite;
+}
+.animate-water-drift-slow {
+  animation: water-drift 18s ease-in-out infinite reverse;
+}
+
+/* ─── Float Bubbles ──────────────────────────────────────── */
+@keyframes float-bubble-1 {
+  0% { transform: translateY(0px) translateX(0px) rotate(0deg); opacity: 0.1; }
+  50% { transform: translateY(-40px) translateX(15px) rotate(180deg); opacity: 0.45; }
+  100% { transform: translateY(-80px) translateX(0px) rotate(360deg); opacity: 0; }
+}
+@keyframes float-bubble-2 {
+  0% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.15; }
+  50% { transform: translateY(-60px) translateX(-20px) scale(1.15); opacity: 0.5; }
+  100% { transform: translateY(-120px) translateX(0px) scale(1); opacity: 0; }
+}
+@keyframes float-bubble-3 {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0.1; }
+  50% { transform: translateY(-50px) rotate(-90deg) scale(0.9); opacity: 0.35; }
+  100% { transform: translateY(-100px) rotate(-180deg); opacity: 0; }
+}
+
+.animate-bubble-1 {
+  animation: float-bubble-1 9s ease-in-out infinite;
+}
+.animate-bubble-2 {
+  animation: float-bubble-2 12s ease-in-out infinite;
+}
+.animate-bubble-3 {
+  animation: float-bubble-3 8s ease-in-out infinite;
+}
+
+/* ─── Pulse glow ─────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.48 0.27 255 / 0);
+  }
+  50% {
+    box-shadow: 0 0 32px 8px oklch(0.48 0.27 255 / 0.25);
+  }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ─── Shimmer line ───────────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(0.75 0.13 240 / 0.4) 50%,
+    transparent 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* ─── Rotate Slow ────────────────────────────────────────── */
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-rotate-slow {
+  animation: rotate-slow 20s linear infinite;
+}
+
+/* ─── Water splash hero background ───────────────────────── */
+.water-hero-bg {
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 110%, oklch(0.6 0.22 240 / 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 95% 80%, oklch(0.7 0.18 230 / 0.4) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 60% 120%, oklch(0.55 0.24 250 / 0.3) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 35% at 20% 90%, oklch(0.75 0.12 210 / 0.2) 0%, transparent 60%),
+    linear-gradient(160deg, #ffffff 0%, oklch(0.96 0.015 240) 45%, oklch(0.9 0.04 240) 100%);
+}
+
+/* ─── Products Hero BG ───────────────────────────────────── */
+.products-hero-bg {
+  background:
+    radial-gradient(ellipse 60% 50% at 90% 100%, oklch(0.6 0.22 240 / 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, oklch(0.7 0.18 230 / 0.2) 0%, transparent 50%),
+    linear-gradient(175deg, #ffffff 0%, oklch(0.97 0.01 240) 40%, oklch(0.93 0.025 245) 100%);
+}
+
+/* ─── Technical / Industrial Grid Schema ─────────────────── */
+.blueprint-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, oklch(0.48 0.27 255 / 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.48 0.27 255 / 0.02) 1px, transparent 1px);
+}
+.blueprint-dots {
+  background-size: 20px 20px;
+  background-image: radial-gradient(circle, oklch(0.48 0.27 255 / 0.04) 1px, transparent 1px);
+}
+
+/* ─── Mesh Gradient Background ──────────────────────────── */
+.mesh-gradient-cta {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(at 10% 20%, oklch(0.75 0.13 240 / 0.25) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, oklch(0.65 0.18 225 / 0.2) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, oklch(0.8 0.12 230 / 0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 90%, oklch(0.48 0.27 255 / 0.08) 0px, transparent 50%);
+}
+
+/* ─── Mobile hero background (lighter radials for small viewports) ─── */
+@media (max-width: 639px) {
+  .water-hero-bg {
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 100%, oklch(0.6 0.22 240 / 0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 30% at 95% 70%, oklch(0.7 0.18 230 / 0.25) 0%, transparent 50%),
+      linear-gradient(175deg, #ffffff 0%, oklch(0.97 0.01 240) 50%, oklch(0.92 0.03 240) 100%);
+  }
+}
+
+/* ─── Swipe hint pulse for mobile slide dots ────────────── */
+@keyframes swipe-hint {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.25); }
+}
+@media (max-width: 639px) {
+  .animate-swipe-hint {
+    animation: swipe-hint 2s ease-in-out 3;
+  }
+}
+
+/* ─── Wave divider SVG helper ────────────────────────────── */
+.wave-divider {
+  overflow: hidden;
+  line-height: 0;
+}
+.wave-divider svg {
+  display: block;
+  width: 100%;
+}
+
+/* ─── Lightbox Animations ────────────────────────────────── */
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-lightbox-in {
+  animation: lightbox-in 0.3s ease-out both;
+}
+
+@keyframes lightbox-image {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-lightbox-image {
+  animation: lightbox-image 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+/* ─── Thumbnail Active Indicator ─────────────────────────── */
+@keyframes thumbnail-active {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.animate-thumbnail-active {
+  animation: thumbnail-active 0.3s ease-out both;
+  transform-origin: left;
+}
+
+/* ─── Hide Scrollbar (thumbnail strip) ───────────────────── */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
